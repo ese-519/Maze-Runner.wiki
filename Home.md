@@ -36,13 +36,12 @@ V4 is the Joystick program to manually control.
 V606 is the auto control, with calibrating the ball position.
 
 Basically, we need to analyze the maze path first. Take an overview picture of the maze (Fig 3.1), using raspberry pi camera module. The resolution, iso, framerate can be set by picamera. After that, we could use OpenCV to detach the path from the whole maze. Basically, read the image from memory, the picture is in the form of NumPy array. Transfer the array to the HSV space, and take the mask of determined color, in this case, blue. While in reality, due to the hood of the whole maze, the picture a in a very dark situation, so the blue is very close to black. Also, the ball color should take into consideration the path mask. Then we add all those color to make a mask of the maze. In the motor control, we need the position of the ball as a feedback, so also take a mask of the ball color only, then determine the coordinate. As we can see from the picture below, the is not a single ball, the axis of the motor is also the same color as the ball. So we judge the real position by how large the black area is. Now we know the maze matrix and the ball matrix. Usually, the size of the maze is by the resolution of the camera. While we can not analyze the maze by a large size, we figure out to resize the maze using inter cubic method. To have a better matrix, take the real size of the maze as the new size of the matrix.
-https://camo.githubusercontent.com/405f221c72ebd3e6b8388f85f522dbe03b2d0c13/68747470733a2f2f6368616c6c656e6765706f73742d73332d6368616c6c656e6765706f73742e6e6574646e612d73736c2e636f6d2f70686f746f732f70726f64756374696f6e2f736f6674776172655f70686f746f732f3030302f3733342f3034362f64617461732f67616c6c6572792e6a7067
+![](https://camo.githubusercontent.com/405f221c72ebd3e6b8388f85f522dbe03b2d0c13/68747470733a2f2f6368616c6c656e6765706f73742d73332d6368616c6c656e6765706f73742e6e6574646e612d73736c2e636f6d2f70686f746f732f70726f64756374696f6e2f736f6674776172655f70686f746f732f3030302f3733342f3034362f64617461732f67616c6c6572792e6a7067)
 
 
 
 After we got the maze matrix, use the method mentioned in V1, to calculate the shortest way out. Everytime the motor make a move, it needs to return to the horizontal plane. Also, take the current ball coordinate as a feedback input, recalculate the path using BFS.
-
-https://camo.githubusercontent.com/49603acdce095c9190836d1b90541e89f6a1af6b/68747470733a2f2f6368616c6c656e6765706f73742d73332d6368616c6c656e6765706f73742e6e6574646e612d73736c2e636f6d2f70686f746f732f70726f64756374696f6e2f736f6674776172655f70686f746f732f3030302f3733342f3034382f64617461732f67616c6c6572792e6a7067
+![](https://camo.githubusercontent.com/49603acdce095c9190836d1b90541e89f6a1af6b/68747470733a2f2f6368616c6c656e6765706f73742d73332d6368616c6c656e6765706f73742e6e6574646e612d73736c2e636f6d2f70686f746f732f70726f64756374696f6e2f736f6674776172655f70686f746f732f3030302f3733342f3034382f64617461732f67616c6c6572792e6a7067)
 
 
 V607 fixed some one-move problems, that is the program would not be stuck at some point due to the coordinate of the ball itself.
