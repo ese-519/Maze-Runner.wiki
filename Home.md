@@ -1,0 +1,2 @@
+Welcome to the Maze-Runner wiki!
+It is fun to control a ball by hand to escape from a maze. What’s more, you can control it by a Joystick. For something even better, the ball can get out of the maze by itself. The project is wireless, instant and controllable. The Joystick is one of the most direct way to control the maze. Roll the Joystick to control the direction of the maze to let the ball out. When you want to get rid of using hand, the camera will take instant photos and give feedback to the computer. The computer will control the maze board automatedly.
