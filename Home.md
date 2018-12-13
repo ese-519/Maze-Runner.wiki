@@ -1,6 +1,7 @@
 Welcome to the Maze-Runner wiki!
 
 **MazeRunner**
+
 V1 is the basic function of calculating the path using BFS, and show it in arrow sequences.
 
 example result:
